@@ -112,6 +112,9 @@ public class MainFrame extends javax.swing.JFrame {
         tblReports = new javax.swing.JTable();
         jLabel34 = new javax.swing.JLabel();
         btnRefreshReport = new javax.swing.JButton();
+        cmbReportInstitution = new javax.swing.JComboBox<>();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        txtReportOutput = new javax.swing.JTextPane();
         btnPrintReport = new javax.swing.JButton();
         jPanel5 = new javax.swing.JPanel();
         jLabel35 = new javax.swing.JLabel();
@@ -321,10 +324,6 @@ public class MainFrame extends javax.swing.JFrame {
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addGap(0, 104, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 674, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(109, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(53, 53, 53)
                 .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -335,14 +334,19 @@ public class MainFrame extends javax.swing.JFrame {
                 .addGap(41, 41, 41)
                 .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 303, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(306, 306, 306))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(170, 170, 170)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 516, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap(21, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 303, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(306, 306, 306))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 849, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(17, 17, 17))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -353,17 +357,12 @@ public class MainFrame extends javax.swing.JFrame {
                 .addComponent(jLabel2)
                 .addGap(46, 46, 46)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 42, Short.MAX_VALUE)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(41, 41, 41))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                    .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 18, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 471, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         jTabbedPane1.addTab("Dashboard", jPanel1);
@@ -541,7 +540,7 @@ public class MainFrame extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnSaveInstitution)
                     .addComponent(btnClearForm))
-                .addContainerGap(87, Short.MAX_VALUE))
+                .addContainerGap(278, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Registration", jPanel2);
@@ -658,42 +657,40 @@ public class MainFrame extends javax.swing.JFrame {
                 .addComponent(jLabel22, javax.swing.GroupLayout.PREFERRED_SIZE, 326, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(277, 277, 277))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel3Layout.createSequentialGroup()
-                        .addGap(98, 98, 98)
-                        .addComponent(btnCalculateBill, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(79, 79, 79)
-                        .addComponent(btnProcessPayment)
-                        .addGap(63, 63, 63)
-                        .addComponent(btnResetBilling, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGap(40, 40, 40))
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel3Layout.createSequentialGroup()
-                        .addGap(50, 50, 50)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(chkIsUpgraded, javax.swing.GroupLayout.DEFAULT_SIZE, 228, Short.MAX_VALUE)
-                            .addComponent(cmbInstitution, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel24, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel25, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel26, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(cmbBandwidth, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(cmbBillStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(chkReconnectionFee, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel27, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel23, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(txtBillingMonth)
-                                .addComponent(txtBaseCost)
-                                .addComponent(txtEffectiveCost)
-                                .addComponent(txtFineAmount)
-                                .addComponent(txtTotalBill)
-                                .addComponent(jLabel32, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jLabel28, javax.swing.GroupLayout.DEFAULT_SIZE, 199, Short.MAX_VALUE)
-                                .addComponent(jLabel30, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jLabel29, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addComponent(jLabel31, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(50, 50, 50)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(chkIsUpgraded, javax.swing.GroupLayout.DEFAULT_SIZE, 228, Short.MAX_VALUE)
+                    .addComponent(cmbInstitution, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel24, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel25, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel26, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbBandwidth, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(cmbBillStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(chkReconnectionFee, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel27, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel23, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(txtBillingMonth)
+                        .addComponent(txtBaseCost)
+                        .addComponent(txtEffectiveCost)
+                        .addComponent(txtFineAmount)
+                        .addComponent(txtTotalBill)
+                        .addComponent(jLabel32, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel28, javax.swing.GroupLayout.DEFAULT_SIZE, 199, Short.MAX_VALUE)
+                        .addComponent(jLabel30, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel29, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(jLabel31, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(128, 128, 128))
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(86, 86, 86)
+                .addComponent(btnCalculateBill, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(80, 80, 80)
+                .addComponent(btnProcessPayment)
+                .addGap(68, 68, 68)
+                .addComponent(btnResetBilling, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(174, 174, 174))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -740,12 +737,12 @@ public class MainFrame extends javax.swing.JFrame {
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(chkReconnectionFee)
                     .addComponent(txtTotalBill, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 87, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 137, Short.MAX_VALUE)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnCalculateBill)
                     .addComponent(btnProcessPayment)
                     .addComponent(btnResetBilling))
-                .addGap(40, 40, 40))
+                .addGap(181, 181, 181))
         );
 
         jTabbedPane1.addTab("Billing and Fines", jPanel3);
@@ -794,6 +791,11 @@ public class MainFrame extends javax.swing.JFrame {
         btnRefreshReport.setBorderPainted(false);
         btnRefreshReport.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
 
+        cmbReportInstitution.addActionListener(this::cmbReportInstitutionActionPerformed);
+
+        txtReportOutput.setEditable(false);
+        jScrollPane2.setViewportView(txtReportOutput);
+
         btnPrintReport.setBackground(new java.awt.Color(100, 116, 139));
         btnPrintReport.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnPrintReport.setForeground(new java.awt.Color(255, 255, 255));
@@ -813,21 +815,25 @@ public class MainFrame extends javax.swing.JFrame {
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel33, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel4Layout.createSequentialGroup()
-                                .addComponent(cmbReportType, javax.swing.GroupLayout.PREFERRED_SIZE, 308, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addComponent(cmbReportInstitution, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(cmbReportType, javax.swing.GroupLayout.Alignment.LEADING, 0, 308, Short.MAX_VALUE))
                                 .addGap(154, 154, 154)
                                 .addComponent(btnGenerateReport, javax.swing.GroupLayout.PREFERRED_SIZE, 171, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGap(82, 82, 82)
-                        .addComponent(jScrollPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 686, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(275, 275, 275)
+                        .addComponent(jLabel34, javax.swing.GroupLayout.PREFERRED_SIZE, 274, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGap(160, 160, 160)
+                        .addGap(189, 189, 189)
                         .addComponent(btnRefreshReport, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(176, 176, 176)
+                        .addGap(167, 167, 167)
                         .addComponent(btnPrintReport, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGap(275, 275, 275)
-                        .addComponent(jLabel34, javax.swing.GroupLayout.PREFERRED_SIZE, 274, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(119, Short.MAX_VALUE))
+                        .addGap(80, 80, 80)
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 691, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jScrollPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 691, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(116, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -837,16 +843,19 @@ public class MainFrame extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(jLabel33)
                 .addGap(18, 18, 18)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(cmbReportType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnGenerateReport))
-                .addGap(31, 31, 31)
-                .addComponent(jScrollPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 278, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnGenerateReport, javax.swing.GroupLayout.Alignment.TRAILING))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cmbReportInstitution, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 254, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 275, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnRefreshReport)
-                    .addComponent(btnPrintReport))
-                .addContainerGap(87, Short.MAX_VALUE))
+                    .addComponent(btnPrintReport)
+                    .addComponent(btnRefreshReport)))
         );
 
         jTabbedPane1.addTab("Report and Listing", jPanel4);
@@ -1033,7 +1042,7 @@ public class MainFrame extends javax.swing.JFrame {
                     .addComponent(btnCalculateAssess)
                     .addComponent(btnSaveAssess)
                     .addComponent(btnResetAssess))
-                .addContainerGap(74, Short.MAX_VALUE))
+                .addContainerGap(265, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Infrastructure Assessment", jPanel5);
@@ -1042,11 +1051,15 @@ public class MainFrame extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jTabbedPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 887, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 887, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(13, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jTabbedPane1)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jTabbedPane1)
+                .addGap(29, 29, 29))
         );
 
         jTabbedPane1.getAccessibleContext().setAccessibleName("Registration");
@@ -1229,6 +1242,16 @@ public class MainFrame extends javax.swing.JFrame {
             break;
             default:
             JOptionPane.showMessageDialog(this, "Please select a valid report option.");
+        }
+        Object selected = cmbReportInstitution.getSelectedItem();
+        if (selected != null) {
+            String item = selected.toString();
+            if ("All Institutions".equals(item)) {
+                // Optional: loop through all institution IDs and join their HTML blocks
+            } else {
+                int institutionId = Integer.parseInt(item.split(" - ")[0].trim());
+                generateInstitutionReport(institutionId);
+            }
         }
     }//GEN-LAST:event_btnGenerateReportActionPerformed
 
@@ -1482,6 +1505,10 @@ public class MainFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtLanTotalCostActionPerformed
 
+    private void cmbReportInstitutionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbReportInstitutionActionPerformed
+        
+    }//GEN-LAST:event_cmbReportInstitutionActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -1631,6 +1658,31 @@ public class MainFrame extends javax.swing.JFrame {
         }
     }
     
+    private void populateInstitutionDropdown() {
+        cmbInstitution.removeAllItems();
+        if (cmbReportInstitution != null) {
+            cmbReportInstitution.removeAllItems();
+            cmbReportInstitution.addItem("All Institutions");
+        }
+
+        String sql = "SELECT institution_id, name FROM institutions ORDER BY name ASC";
+        try (java.sql.Connection conn = DBConnection.getConnection()) {
+            if (conn == null) return;
+            try (java.sql.PreparedStatement pstmt = conn.prepareStatement(sql);
+                 java.sql.ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    String entry = rs.getInt("institution_id") + " - " + rs.getString("name");
+                    cmbInstitution.addItem(entry);
+                    if (cmbReportInstitution != null) {
+                        cmbReportInstitution.addItem(entry);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Error loading institutions: " + e.getMessage());
+        }
+    }
+    
     private void loadDashboardTable() {
         javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) tblDashboard.getModel();
         model.setRowCount(0); // Clear existing/blank rows
@@ -1711,22 +1763,22 @@ public class MainFrame extends javax.swing.JFrame {
         }
     }
     
-    public void populateInstitutionDropdown(){
-        cmbInstitution.removeAllItems();
-        try(java.sql.Connection conn = DBConnection.getConnection()){
-            if (conn == null) return;
-            String sql = "SELECT institution_id, name FROM institutions ORDER BY name ASC";
-            try(java.sql.PreparedStatement pstmt = conn.prepareStatement(sql);
-                    java.sql.ResultSet rs = pstmt.executeQuery()){
-                while(rs.next()){
-                    cmbInstitution.addItem(rs.getInt("institution_id") + " - " + rs.getString("name"));
-                }
-            }
-            
-        } catch(Exception e){
-            System.out.println("Error loading institutions: " + e.getMessage());
-        }
-    }
+//    public void populateInstitutionDropdown(){
+//        cmbInstitution.removeAllItems();
+//        try(java.sql.Connection conn = DBConnection.getConnection()){
+//            if (conn == null) return;
+//            String sql = "SELECT institution_id, name FROM institutions ORDER BY name ASC";
+//            try(java.sql.PreparedStatement pstmt = conn.prepareStatement(sql);
+//                    java.sql.ResultSet rs = pstmt.executeQuery()){
+//                while(rs.next()){
+//                    cmbInstitution.addItem(rs.getInt("institution_id") + " - " + rs.getString("name"));
+//                }
+//            }
+//            
+//        } catch(Exception e){
+//            System.out.println("Error loading institutions: " + e.getMessage());
+//        }
+//    }
     
     public void populateAssessmentDropdown() {
         cmbInstAssess.removeAllItems();
@@ -1742,6 +1794,208 @@ public class MainFrame extends javax.swing.JFrame {
         } catch (Exception e) {
             System.out.println("Error loading institutions: " + e.getMessage());
         }
+    }
+    
+    private void generateInstitutionReport(int institutionId) {
+        if (txtReportOutput == null) return;
+        txtReportOutput.setContentType("text/html");
+
+        String instSql = """
+            SELECT 
+                i.institution_id,
+                i.name,
+                i.category,
+                i.registration_date,
+                i.registration_paid,
+                c.full_name AS contact_name,
+                c.email,
+                c.phone,
+                c.role
+            FROM institutions i
+            LEFT JOIN contact_persons c ON i.contact_id = c.contact_id
+            WHERE i.institution_id = ?
+            """;
+
+        String subSql = """
+            SELECT bandwidth_mbps, base_monthly_cost, is_upgraded, effective_monthly_cost, status
+            FROM subscriptions
+            WHERE institution_id = ?
+            ORDER BY subscription_id DESC
+            """;
+
+        String infraSql = """
+            SELECT assessment_date, num_users, pcs_requested, lan_nodes_requested,
+                   pc_cost, lan_cost, is_ready
+            FROM infrastructure_assessments
+            WHERE institution_id = ?
+            ORDER BY assessment_date DESC
+            """;
+
+        String billSql = """
+            SELECT billing_month, amount_due, overdue_fine, reconnection_fee, total_bill, payment_status
+            FROM monthly_bills
+            WHERE institution_id = ?
+            ORDER BY billing_month DESC
+            """;
+
+        String paySql = """
+            SELECT payment_date, payment_type, amount_paid, reference_no
+            FROM payments
+            WHERE institution_id = ?
+            ORDER BY payment_date DESC
+            """;
+
+        StringBuilder html = new StringBuilder();
+        html.append("<html><body style='font-family: Segoe UI, sans-serif; color: #0F172A; margin: 16px;'>");
+
+        try (java.sql.Connection conn = DBConnection.getConnection()) {
+            if (conn == null) {
+                txtReportOutput.setText("<p style='color:#DC2626;'>Database connection unavailable.</p>");
+                return;
+            }
+
+            // 1. Institution Header & Contact Details
+            try (java.sql.PreparedStatement pstmt = conn.prepareStatement(instSql)) {
+                pstmt.setInt(1, institutionId);
+                try (java.sql.ResultSet rs = pstmt.executeQuery()) {
+                    if (!rs.next()) {
+                        txtReportOutput.setText("<p>No record found for the selected institution.</p>");
+                        return;
+                    }
+
+                    String regStatus = rs.getInt("registration_paid") == 1 ? "Paid" : "Unpaid";
+                    html.append("<div style='border-bottom: 2px solid #1E3A8A; padding-bottom: 8px; margin-bottom: 12px;'>");
+                    html.append("<h1 style='color: #1E3A8A; margin: 0;'>").append(escapeHtml(rs.getString("name"))).append("</h1>");
+                    html.append("<p style='color: #64748B; margin: 4px 0 0 0;'>")
+                        .append("Institution ID: <b>#").append(rs.getInt("institution_id")).append("</b> | ")
+                        .append("Category: <b>").append(escapeHtml(rs.getString("category"))).append("</b> | ")
+                        .append("Registered: <b>").append(rs.getDate("registration_date")).append("</b> | ")
+                        .append("Registration Fee: <b>").append(regStatus).append("</b>")
+                        .append("</p></div>");
+
+                    html.append("<h3 style='color: #1E3A8A; margin-bottom: 4px;'>Contact Person</h3>");
+                    html.append("<p style='margin: 0 0 12px 0;'>")
+                        .append("<b>Name:</b> ").append(escapeHtml(defaultIfNull(rs.getString("contact_name"), "N/A"))).append(" (")
+                        .append(escapeHtml(defaultIfNull(rs.getString("role"), "N/A"))).append(")<br/>")
+                        .append("<b>Phone:</b> ").append(escapeHtml(defaultIfNull(rs.getString("phone"), "N/A"))).append(" | ")
+                        .append("<b>Email:</b> ").append(escapeHtml(defaultIfNull(rs.getString("email"), "N/A")))
+                        .append("</p>");
+                }
+            }
+
+            // 2. Active Subscription
+            html.append("<h3 style='color: #1E3A8A; margin-bottom: 4px;'>Subscription Plan</h3>");
+            try (java.sql.PreparedStatement pstmt = conn.prepareStatement(subSql)) {
+                pstmt.setInt(1, institutionId);
+                try (java.sql.ResultSet rs = pstmt.executeQuery()) {
+                    boolean hasSub = false;
+                    while (rs.next()) {
+                        hasSub = true;
+                        String upgraded = rs.getInt("is_upgraded") == 1 ? "Yes (10% Discount)" : "No";
+                        html.append("<p style='margin: 0 0 10px 0;'>")
+                            .append("<b>Bandwidth:</b> ").append(rs.getInt("bandwidth_mbps")).append(" Mbps | ")
+                            .append("<b>Status:</b> ").append(escapeHtml(rs.getString("status"))).append("<br/>")
+                            .append("<b>Base Cost:</b> KSh ").append(String.format("%,.2f", rs.getDouble("base_monthly_cost"))).append(" | ")
+                            .append("<b>Upgraded:</b> ").append(upgraded).append(" | ")
+                            .append("<b>Effective Monthly Cost:</b> KSh ").append(String.format("%,.2f", rs.getDouble("effective_monthly_cost")))
+                            .append("</p>");
+                    }
+                    if (!hasSub) {
+                        html.append("<p style='color: #64748B; margin: 0 0 10px 0;'>No subscription records found.</p>");
+                    }
+                }
+            }
+
+            // 3. Infrastructure Assessment
+            html.append("<h3 style='color: #1E3A8A; margin-bottom: 4px;'>Infrastructure Assessment</h3>");
+            try (java.sql.PreparedStatement pstmt = conn.prepareStatement(infraSql)) {
+                pstmt.setInt(1, institutionId);
+                try (java.sql.ResultSet rs = pstmt.executeQuery()) {
+                    boolean hasInfra = false;
+                    while (rs.next()) {
+                        hasInfra = true;
+                        double pcCost = rs.getDouble("pc_cost");
+                        double lanCost = rs.getDouble("lan_cost");
+                        String ready = rs.getInt("is_ready") == 1 ? "Ready" : "Not Ready";
+                        html.append("<p style='margin: 0 0 10px 0;'>")
+                            .append("<b>Assessment Date:</b> ").append(rs.getDate("assessment_date")).append(" | ")
+                            .append("<b>Site Readiness:</b> ").append(ready).append("<br/>")
+                            .append("<b>Users:</b> ").append(rs.getInt("num_users")).append(" | ")
+                            .append("<b>PCs:</b> ").append(rs.getInt("pcs_requested"))
+                            .append(" (KSh ").append(String.format("%,.2f", pcCost)).append(") | ")
+                            .append("<b>LAN Nodes:</b> ").append(rs.getInt("lan_nodes_requested"))
+                            .append(" (KSh ").append(String.format("%,.2f", lanCost)).append(")<br/>")
+                            .append("<b>Total Infrastructure Estimate:</b> KSh ").append(String.format("%,.2f", pcCost + lanCost))
+                            .append("</p>");
+                    }
+                    if (!hasInfra) {
+                        html.append("<p style='color: #64748B; margin: 0 0 10px 0;'>No infrastructure assessments recorded.</p>");
+                    }
+                }
+            }
+
+            // 4. Monthly Bills
+            html.append("<h3 style='color: #1E3A8A; margin-bottom: 4px;'>Monthly Bills</h3>");
+            try (java.sql.PreparedStatement pstmt = conn.prepareStatement(billSql)) {
+                pstmt.setInt(1, institutionId);
+                try (java.sql.ResultSet rs = pstmt.executeQuery()) {
+                    boolean hasBills = false;
+                    while (rs.next()) {
+                        hasBills = true;
+                        html.append("<p style='margin: 0 0 6px 0;'>")
+                            .append("<b>Cycle:</b> ").append(rs.getDate("billing_month")).append(" | ")
+                            .append("<b>Status:</b> ").append(escapeHtml(rs.getString("payment_status"))).append(" | ")
+                            .append("<b>Base:</b> KSh ").append(String.format("%,.2f", rs.getDouble("amount_due"))).append(" | ")
+                            .append("<b>Fine:</b> KSh ").append(String.format("%,.2f", rs.getDouble("overdue_fine"))).append(" | ")
+                            .append("<b>Reconnection:</b> KSh ").append(String.format("%,.2f", rs.getDouble("reconnection_fee"))).append(" | ")
+                            .append("<b>Total Bill:</b> <b>KSh ").append(String.format("%,.2f", rs.getDouble("total_bill"))).append("</b>")
+                            .append("</p>");
+                    }
+                    if (!hasBills) {
+                        html.append("<p style='color: #64748B; margin: 0 0 10px 0;'>No monthly bills recorded.</p>");
+                    }
+                }
+            }
+
+            // 5. Payment History
+            html.append("<h3 style='color: #1E3A8A; margin-bottom: 4px;'>Payment History</h3>");
+            try (java.sql.PreparedStatement pstmt = conn.prepareStatement(paySql)) {
+                pstmt.setInt(1, institutionId);
+                try (java.sql.ResultSet rs = pstmt.executeQuery()) {
+                    boolean hasPayments = false;
+                    while (rs.next()) {
+                        hasPayments = true;
+                        html.append("<p style='margin: 0 0 6px 0;'>")
+                            .append("<b>Ref:</b> ").append(escapeHtml(rs.getString("reference_no"))).append(" | ")
+                            .append("<b>Type:</b> ").append(escapeHtml(rs.getString("payment_type"))).append(" | ")
+                            .append("<b>Amount:</b> KSh ").append(String.format("%,.2f", rs.getDouble("amount_paid"))).append(" | ")
+                            .append("<b>Date:</b> ").append(rs.getTimestamp("payment_date"))
+                            .append("</p>");
+                    }
+                    if (!hasPayments) {
+                        html.append("<p style='color: #64748B; margin: 0 0 10px 0;'>No payments recorded.</p>");
+                    }
+                }
+            }
+
+        } catch (Exception e) {
+            html.append("<p style='color:#DC2626;'>Error generating report: ").append(escapeHtml(e.getMessage())).append("</p>");
+        }
+
+        html.append("</body></html>");
+        txtReportOutput.setText(html.toString());
+        txtReportOutput.setCaretPosition(0);
+    }
+
+    private String defaultIfNull(String val, String fallback) {
+        return (val == null || val.isBlank()) ? fallback : val;
+    }
+
+    private String escapeHtml(String text) {
+        if (text == null) return "";
+        return text.replace("&", "&amp;")
+                   .replace("<", "&lt;")
+                   .replace(">", "&gt;");
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -1765,6 +2019,7 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> cmbCategory;
     private javax.swing.JComboBox<String> cmbInstAssess;
     private javax.swing.JComboBox<String> cmbInstitution;
+    private javax.swing.JComboBox<String> cmbReportInstitution;
     private javax.swing.JComboBox<String> cmbReportType;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel11;
@@ -1817,6 +2072,7 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPanel;
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JLabel lblDisconnectedSites;
@@ -1842,6 +2098,7 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JTextField txtLanTotalCost;
     private javax.swing.JTextField txtPcTotalCost;
     private javax.swing.JTextField txtRegDate;
+    private javax.swing.JTextPane txtReportOutput;
     private javax.swing.JTextField txtTotalBill;
     // End of variables declaration//GEN-END:variables
 }
